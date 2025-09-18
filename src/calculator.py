@@ -45,8 +45,9 @@ def subtract(a, b):
 
 
 def divide(a, b):
-    # TODO: Implement the division function here
-    pass
+    validate_numbers(a, b)
+    result = a / b
+    return format_result(result)
 
 
 def main():
@@ -63,9 +64,8 @@ def main():
         if operation == "quit":
             print("Goodbye!")
             break
-        # TODO: Add handling for divide operation here
-        if operation not in ["add", "subtract"]:
-            print("Invalid operation. Please use 'add' or 'subtract'")
+        if operation not in ["add", "subtract", "divide"]:
+            print("Invalid operation. Please use 'add', 'subtract', or 'divide")
             continue
 
         try:
@@ -78,7 +78,9 @@ def main():
             elif operation == "subtract":
                 result = subtract(a, b)
                 print(f"Result: {a} - {b} = {result}")
-            # TODO: Add handling for divide operation here
+            elif operation == "divide":
+                result = divide(a, b)
+                print(f"Result: {a} / {b} = {result}")
         except ValueError:
             print("Please enter valid numbers")
         except TypeError as e:
